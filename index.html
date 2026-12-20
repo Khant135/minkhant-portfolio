@@ -2,479 +2,441 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="./image/m_logo.png">
-  <link rel="stylesheet" href="./dist/output.css">
-  <link rel="stylesheet" href="https://kit.fontawesome.com/ecb87958a2.css" crossorigin="anonymous">
+  <title>Min Khant — Senior Web Developer | React, TypeScript, Next.js &amp; Laravel</title>
+  <meta name="description" content="Portfolio of Min Khant, Senior Web Developer in Yangon specializing in React, TypeScript, Next.js, Vue.js, Laravel, and Ionic applications.">
+  <link rel="canonical" href="https://minkhant.netlify.app/">
+  <link rel="icon" type="image/png" href="./image/m_logo.png">
+  <meta property="og:title" content="Min Khant — Senior Web Developer">
+  <meta property="og:description" content="React, TypeScript, Next.js, Vue.js, Laravel, and Ionic projects by Min Khant.">
+  <meta property="og:url" content="https://minkhant.netlify.app/">
+  <meta property="og:type" content="website">
   <style>
-    .skills {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .skill {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .progress {
-    width: 100%;
-    height: 0.5rem;
-    background-color: #e5e7eb;
-    border-radius: 0.25rem;
-  }
-
-  .progress-bar {
-    height: 100%;
-    background-color: #96BB7C;
-    border-radius: 0.25rem;
-  }
-
-  .image-container {
-    position: relative;
-    display: inline-block;
-    overflow: hidden;
-  }
-  .image-container img {
-    width: 100%;
-    height: auto;
-    display: block;
-    transition: transform 0.5s ease-out;
-  }
-  /* .image-container:hover img {
-    transform: scale(1.1);
-    transform-origin: center;
-  } */
-  .image-text {
-    position: absolute;
-    bottom: -100%;
-    left: 0;
-    width: calc(100% - 8px); /* subtract the padding */
-    height: 100%;
-    background-color: rgba(0,0,0,0.8);
-    color: #fff;
-    padding: 10px;
-    transition: bottom 0.5s ease-out;
-    box-sizing: border-box;
-  }
-  .image-container:hover .image-text {
-    bottom: 0;
-  }
-  .navbar-scroll {
-    background-color: white;
-    color: black;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    transition: all 0.5s ease;
-  }
-  #hambuger-menu {
-    animation-name: menu-slide-down;
-    animation-duration: 0.5s;
-    animation-fill-mode: forwards;
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-
-  @keyframes menu-slide-down {
-    from {
-      opacity: 0;
-      transform: translateY(-100%);
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --green-bg: #ecfdf5;
+      --green-ink: #047857;
+      --radius: 16px;
+      --shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.12);
     }
-    to {
-      opacity: 1;
-      transform: translateY(0%);
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
     }
-  }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    section { padding: 72px 0; scroll-margin-top: 76px; }
+    .section-alt { background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .site-nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 1.1rem; color: var(--ink); letter-spacing: 0.02em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.94rem; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    .hero { padding: 84px 0 72px; background: linear-gradient(160deg, #eff6ff 0%, #ffffff 65%, #f8fafc 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-bg); color: var(--green-ink);
+      border: 1px solid #a7f3d0; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; padding: 4px 12px; margin-bottom: 16px;
+    }
+    .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green-ink); }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.86rem; margin: 0 0 8px 0; }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; margin: 0 0 12px 0; letter-spacing: -0.02em; }
+    .hero-role { font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 600; color: var(--accent-dark); margin: 0 0 18px 0; }
+    .hero-text { color: var(--muted); font-size: 1.05rem; max-width: 650px; margin: 0 0 26px 0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+      border: 1px solid transparent; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: #ffffff; color: var(--ink); border-color: #cbd5e1; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); text-align: center; }
+    .avatar { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px auto; border: 4px solid var(--accent-soft); }
+    .hero-card h3 { margin: 0 0 4px 0; font-size: 1.2rem; }
+    .hero-card p { margin: 0 0 14px 0; color: var(--muted); font-size: 0.93rem; }
+    .stat-list { list-style: none; padding: 0; margin: 16px 0 0 0; text-align: left; border-top: 1px solid var(--border); }
+    .stat-list li { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; color: var(--muted); }
+    .stat-list li:last-child { border-bottom: none; }
+    .stat-list strong { color: var(--ink); }
+
+    h2.section-title { font-size: 1.85rem; margin: 0 0 10px 0; letter-spacing: -0.01em; }
+    .section-lead { color: var(--muted); max-width: 760px; margin: 0 0 30px 0; }
+    .about-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 32px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+    .card h3 { margin-top: 0; }
+    .about-text p { margin-top: 0; color: #334155; }
+    .fact-list { list-style: none; margin: 0; padding: 0; }
+    .fact-list li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    .fact-list li:last-child { border-bottom: none; }
+    .fact-list span { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: var(--accent-soft); color: var(--accent-dark); border-radius: 8px; padding: 5px 11px; font-size: 0.88rem; font-weight: 600; }
+    .assessment-note { margin-top: 22px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; border-radius: 12px; padding: 13px 18px; font-size: 0.94rem; }
+
+    .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 22px; }
+    .exp-card h3 { font-size: 1.15rem; margin: 0 0 4px 0; }
+    .exp-company { color: var(--accent-dark); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+    .exp-meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
+    .exp-card ul { margin: 0; padding-left: 18px; color: #334155; font-size: 0.95rem; }
+    .exp-card li { margin-bottom: 5px; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(470px, 1fr)); gap: 24px; }
+    .project-card { display: flex; flex-direction: column; }
+    .project-badge { align-self: flex-start; background: var(--accent-soft); color: var(--accent-dark); font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    .project-card h3 { font-size: 1.2rem; margin: 0 0 10px 0; }
+    .project-card p { color: #334155; font-size: 0.96rem; margin: 0 0 14px 0; }
+    .project-card .tags { margin-bottom: 16px; }
+    .project-actions { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    details { width: 100%; margin-top: 8px; }
+    summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 0.94rem; padding: 6px 0; }
+    details ul { margin: 8px 0 10px 0; padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    .academic-box { margin-top: 24px; background: var(--surface); border: 1px dashed #cbd5e1; border-radius: var(--radius); padding: 22px 26px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .edu-card h3 { margin: 0 0 6px 0; font-size: 1.08rem; }
+    .edu-degree { color: var(--accent-dark); font-weight: 600; margin: 0 0 6px 0; font-size: 0.95rem; }
+    .edu-meta { color: var(--muted); font-size: 0.88rem; margin: 0; }
+
+    .contact-card { background: linear-gradient(145deg, #0f244c, #1e3a8a); color: #ffffff; border-radius: 20px; padding: 44px 34px; text-align: center; }
+    .contact-card h2 { margin: 0 0 10px 0; font-size: 1.9rem; }
+    .contact-card p { color: #dbeafe; max-width: 680px; margin: 0 auto 24px auto; }
+    .contact-card .btn-outline { background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.45); }
+    .contact-card .btn-outline:hover { background: rgba(255,255,255,0.1); }
+    .contact-card .btn-primary { background: #ffffff; color: #1e3a8a; }
+    .contact-meta { margin-top: 20px; font-size: 0.9rem; color: #bfdbfe !important; }
+
+    footer { border-top: 1px solid var(--border); background: #ffffff; padding: 24px 0; color: var(--muted); font-size: 0.9rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .exp-grid, .projects-grid { grid-template-columns: 1fr; }
+      section { padding: 54px 0; }
+      .hero { padding: 56px 0; }
+      .nav-links { gap: 12px; font-size: 0.88rem; }
+    }
   </style>
-  <title>MIN KHANT</title>
 </head>
 <body>
-
-  <div class="flex flex-col h-[29rem] md:h-screen justify-center items-center bg-hero-section bg-cover bg-no-repeat">
-    <!-- Navbar -->
-    <nav id="navbar" class="text-white p-6 w-full fixed top-0 z-10">
-      <div class="container mx-auto">
-        <div class="flex items-center justify-between">
-          <div class="text-lg">
-            MIN KHANT
-          </div>
-          <div class="hidden md:flex space-x-6">
-            <a href="#home" class="hover:text-main-color">Home</a>
-            <a href="#aboutme" class="hover:text-main-color">About Me</a>
-            <a href="#projects" class="hover:text-main-color">Projects</a>
-            <a href="#contact" class="hover:text-main-color">Contact</a>
-          </div>
-          <div id="hambuger" class="block md:hidden hover:cursor-pointer">
-            <span><i class="fa-solid fa-bars"></i></span>
-          </div>
-        </div>
-      </div>
-      <div id="hambuger-menu" class="hidden flex flex-col md:hidden items-center justify-center mt-5 space-y-5">
-        <a href="#home" class="hover:text-main-color">Home</a>
-        <a href="#aboutme" class="hover:text-main-color">About Me</a>
-        <a href="#projects" class="hover:text-main-color">Projects</a>
-        <a href="#contact" class="hover:text-main-color">Contact</a>
-      </div>
-    </nav>
-  
-    <!-- Home Section -->
-    <div id="home" class="flex flex-col justify-center items-center space-y-3 my-auto text-white">
-      <!-- Home Info -->
-      <h2 class="font-bold text-3xl">
-        I'm Min Khant
-      </h2>
-      <h2 class="font-bold md:text-3xl text-xl">
-        A Web Developer & Designer
-      </h2>
-      <!-- Quote -->
-      <blockquote class="md:text-lg text-xs">
-        "It does not matter how slowly you go as long as you do not stop."
-      </blockquote>
-      <footer class="md:text-lg text-xs">- Confucius</footer>
-    </div>
-  </div>
-
-  <!-- About Me -->
-  <div id="aboutme" class="container mx-auto md:flex my-10">
-    <!-- Image Section -->
-    <div class="w-full md:w-1/2 md:pr-10 flex items-center justify-center md:mb-0 mb-5">
-      <img src="./image/profile.jpg" alt="" class="w-1/2 md:w-full md:rounded-none rounded">
-    </div>
-    <div class="w-full md:w-1/2 flex flex-col justify-start items-start px-3 space-y-3">
-      <!-- About Me -->
-      <h2 class="font-bold text-2xl">About Me</h2>
-      <p class="tracking-wide">
-        Hi, My Name is Min Khant. I am now 23 years old who is working as the Web Developer. I graduated High School from Practising High School, Yangon Institute of Education. And Then, I studied
-        Computer Science from NCC Education and from University of Greenwich with the bachelor of 
-        B.Sc (Hons) Computing. 
-      </p>
-      <p class="tracking-wide">
-        My Passion to Develop the Websites became when I first used the internet.
-        Therefore, after I finished my High School, I started to learn the Computer Science and now I can write different kinds of Websites using 
-        different programming framework like Laravel & Vue.
-      </p>
-      <h2 class="font-bold text-lg">Skills</h2>
-      <div class="skills w-full">
-        <div class="skill">
-          <p class="text-sm font-medium w-20">HTML</p>
-          <div class="progress">
-            <div class="progress-bar" style="width: 100%"></div>
-          </div>
-        </div>
-        <div class="skill">
-          <p class="text-sm font-medium w-20">Laravel</p>
-          <div class="progress">
-            <div class="progress-bar" style="width: 90%"></div>
-          </div>
-        </div>
-        <div class="skill">
-          <p class="text-sm font-medium w-20">Vue.js</p>
-          <div class="progress">
-            <div class="progress-bar" style="width: 90%"></div>
-          </div>
-        </div>
-        <div class="skill">
-          <p class="text-sm font-medium w-20">CSS</p>
-          <div class="progress">
-            <div class="progress-bar" style="width: 80%"></div>
-          </div>
-        </div>
-        <div class="skill">
-          <p class="text-sm font-medium w-20">Bootstrap</p>
-          <div class="progress">
-            <div class="progress-bar" style="width: 80%"></div>
-          </div>
-        </div>
-        <div class="skill">
-          <p class="text-sm font-medium w-20">Tailwind</p>
-          <div class="progress">
-            <div class="progress-bar" style="width: 70%"></div>
-          </div>
-        </div>
-        <div class="skill">
-          <p class="text-sm font-medium w-20">WordPress</p>
-          <div class="progress">
-            <div class="progress-bar" style="width: 60%"></div>
-          </div>
-        </div>
-      </div>
-      <!-- Download Button -->
-      <a href="" class="p-3 bg-main-color rounded-full hover:bg-hover-main">Download CV</a>
-    </div>
-  </div>
-
-  <!-- Experience -->
-  <div id="experience" class="container mx-auto md:flex my-10">
-    <div class="w-full md:w-1/2 flex flex-col justify-start items-start px-3 space-y-5 md:mb-0 mb-5">
-      <h2 class="font-bold text-2xl">
-        Education
-      </h2>
-      <div class="w-full flex justify-between">
-        <div>
-          High School Level <br>
-          <div class="flex space-x-4">
-            <span class="text-sm text-secondary-color">
-              <i class="fa-solid fa-location-dot mr-2"></i>Yangon, Myanmar
-            </span>
-          </div>
-        </div>
-        <div>
-          <span class="bg-hover-secondary p-2 rounded-full text-main-color text-xs font-bold">
-            Graduated
-          </span> <br>
-        </div>
-      </div>
-      <hr class="w-full bg-main-color">
-      <div class="w-full flex justify-between">
-        <div>
-          Level 4 Diploma in Computing <br>
-          <div class="flex space-x-4">
-            <span class="text-sm text-secondary-color">
-              <i class="fa-solid fa-location-dot mr-2"></i>Yangon, Myanmar
-            </span>
-          </div>
-        </div>
-        <div>
-          <span class="bg-hover-secondary p-2 rounded-full text-main-color text-xs font-bold">
-            Graduated
-          </span> <br>
-        </div>
-      </div>
-      <hr class="w-full bg-main-color">
-      <div class="w-full flex justify-between">
-        <div>
-          Level 5 Diploma in Computing <br>
-          <div class="flex space-x-4">
-            <span class="text-sm text-secondary-color">
-              <i class="fa-solid fa-location-dot mr-2"></i>Yangon, Myanmar
-            </span>
-          </div>
-        </div>
-        <div>
-          <span class="bg-hover-secondary p-2 rounded-full text-main-color text-xs font-bold">
-            Graduated
-          </span> <br>
-        </div>
-      </div>
-      <hr class="w-full bg-main-color">
-      <div class="w-full flex justify-between">
-        <div>
-          B.Sc (Hons) Computing <br>
-          <div class="flex space-x-4">
-            <span class="text-sm text-secondary-color">
-              <i class="fa-solid fa-location-dot mr-2"></i>Yangon, Myanmar
-            </span>
-          </div>
-        </div>
-        <div>
-          <span class="bg-hover-secondary p-2 rounded-full text-main-color text-xs font-bold">
-            Graduated
-          </span> <br>
-        </div>
-      </div>
-      <hr class="w-full bg-main-color">
-    </div>
-    <div class="w-full md:w-1/2 flex flex-col justify-start items-start px-3 space-y-5">
-      <h2 class="font-bold text-2xl">
-        Work Experience
-      </h2>
-      <div class="w-full flex justify-between">
-        <div>
-          Junior Web Developer <br>
-          <div class="flex space-x-4">
-            <span class="text-sm text-secondary-color">
-              <i class="fa-solid fa-location-dot mr-2"></i>Yangon, Myanmar
-            </span>
-            <span class="text-sm text-secondary-color">
-              <i class="fa-solid fa-briefcase mr-2"></i>MTG Co.Ltd
-            </span>
-          </div>
-        </div>
-        <div>
-          <span class="bg-hover-secondary p-2 rounded-full text-main-color text-xs font-bold">
-            Full Time
-          </span> <br>
-        </div>
-      </div>
-      <hr class="w-full bg-main-color">
-    </div>
-  </div>
-
-  <!-- Projects -->
-  <div id="projects" class="body container mx-auto my-10">
-    <div class="flex justify-center items-center">
-      <h2 class="font-bold text-2xl">My Projects</h2>
-    </div>
-    <div class="md:flex flex-wrap m-5 justify-center items-center">
-      <div class="w-full md:w-1/3 pr-2 mb-2 image-container cursor-pointer">
-        <img src="./image/clark-street-mercantile-P3pI6xzovu0-unsplash.jpg">
-        <div class="image-text flex flex-col justify-between">
-          <h3 class="font-bold text-lg">E-commerce Website</h3>
-          <p>This Website is built for the Online Sale Service Processes. This website is buit using the Laravel 
-            Framework. It performs like the usual Online Shopping Websites.
-          </p>
-          <span class="text-xl hover:text-secondary-color hover:cursor-pointer"><i class="fa-brands fa-github"></i></span>
-        </div>
-      </div>
-      <div class="w-full md:w-1/3 pr-2 mb-2 image-container cursor-pointer">
-        <img src="./image/jason-leung-poI7DelFiVA-unsplash.jpg">
-        <div class="image-text flex flex-col justify-between">
-          <h3 class="font-bold text-lg">Restaurant Management System</h3>
-          <p>This Webiste is built for the School Project for the Final Year. This Webiste is written by Pure PHP.
-          </p>
-          <span class="text-xl hover:text-secondary-color hover:cursor-pointer"><i class="fa-brands fa-github"></i></span>
-        </div>
-      </div>
-      <div class="w-full md:w-1/3 pr-2 mb-2 image-container cursor-pointer">
-        <img src="./image/luke-porter-NEqEC7qa9FM-unsplash.jpg">
-        <div class="image-text flex flex-col justify-between">
-          <h3 class="font-bold text-lg">Travel & Tour Website</h3>
-          <p>Thie Webiste is built when I first learnt Laravel Framework. There is no much complex process in
-             this Website.
-          </p>
-          <span class="text-xl hover:text-secondary-color hover:cursor-pointer"><i class="fa-brands fa-github"></i></span>
-        </div>
-      </div>
-      <div class="w-full md:w-1/3 pr-2 mb-2 image-container cursor-pointer">
-        <img src="./image/trnava-university-BEEyeib-am8-unsplash.jpg">
-        <div class="image-text flex flex-col justify-between">
-          <h3 class="font-bold text-lg">Library Management System</h3>
-          <p>This Webiste is built as the final project for the Second Year. This website is written by Pure PHP. 
-            Similar kinds of systems can be found in almost every libraries. 
-          </p>
-          <span class="text-xl hover:text-secondary-color hover:cursor-pointer"><i class="fa-brands fa-github"></i></span>
-        </div>
-      </div>
-      <div class="w-full md:w-1/3 pr-2 mb-2 image-container cursor-pointer">
-        <img src="./image/darya-tryfanava-d55fhArDES0-unsplash.jpg">
-        <div class="image-text flex flex-col justify-between">
-          <h3 class="font-bold text-lg">University Blog Website</h3>
-          <p>This Website is built for the Group Project in the Final Year. It performs like the Blog Posting. 
-            This website is written by Pure PHP.
-          </p>
-          <span class="text-xl hover:text-secondary-color hover:cursor-pointer"><i class="fa-brands fa-github"></i></span>
-        </div>
-      </div>        
-    </div>
-  </div>
-
-  <!-- Contact Me -->
-  <div id="contact" class="body bg-hover-secondary">
-    <div class="container mx-auto pt-10">
-      <div class="flex justify-center items-center">
-        <h2 class="font-bold text-2xl">Contact Me</h2>
-      </div>
-      <div class="flex md:flex-row flex-col my-5 justify-between md:space-x-3 px-3">
-        <div class="md:w-1/4 w-full space-y-5 md:mb-0 mb-5">
-          <h3 class="font-bold text-lg">
-            About Me
-          </h3>
-          <p>
-            A Web Developer with the knowledge of different programming frameworks. 
-            Have the passions to learn new knowledges & ability to solve different kinds 
-            of challenges.  
-          </p>
-        </div>
-        <div class="md:block hidden w-1/4 space-y-5">
-          <h3 class="font-bold text-lg">
-            Languages
-          </h3>
-          <p class="flex flex-col space-y-3">
-            <span>i. Laravel</span>
-            <span>ii. Vue.js</span>
-            <span>iii. PHP</span>
-            <span>iv. Wordpress</span>
-            <span>v. HTML & CSS</span>
-            <span>vi. Tailwind</span>
-          </p>
-        </div>
-        <div class="md:block hidden w-1/4 space-y-5">
-          <h3 class="font-bold text-lg">
-            Services
-          </h3>
-          <p class="flex flex-col space-y-3">
-            <span>i. Frontend Development</span>
-            <span>ii. Backend Development</span>
-            <span>iii. Web Design</span>
-            <span>iv. Wordpress</span>
-          </p>
-        </div>
-        <div class="md:w-1/4 w-full space-y-5">
-          <h3 class="font-bold text-lg">
-            Contact
-          </h3>
-          <p class="flex flex-col space-y-3">
-            <span class="flex space-x-3">
-              <span><i class="fa-solid fa-house"></i></span>
-              <span>No. (48), Thirimyaing Main Road, (13) quarter, Hlaing Township, Yangon.</span>
-            </span>
-            <span class="flex space-x-3">
-              <span><i class="fa-solid fa-phone"></i></span>
-              <span>09262010226</span>
-            </span>
-            <span class="flex space-x-3">
-              <span><i class="fa-solid fa-phone"></i></span>
-              <span>09761094050</span>
-            </span>
-            <span class="flex space-x-3">
-              <span><i class="fa-solid fa-at"></i></span>
-              <span>minkhant22334456@gmail.com</span>
-            </span>
-          </p>
-        </div>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">Min Khant<span>.</span></a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/Khant135" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/min-khant-833318273" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
+  </nav>
 
-    <div id="links" class="container mx-auto">
-      <div class="w-full items-center justify-center flex  space-x-6 p-4">
-        <a href="https://www.facebook.com/profile.php?id=100011287123491">
-          <span class="text-xl hover:text-secondary-color hover:cursor-pointer"><i class="fa-brands fa-facebook"></i></span>
-        </a>
-        <a href="https://github.com/Khant135">
-          <span class="text-xl hover:text-secondary-color hover:cursor-pointer"><i class="fa-brands fa-github"></i></span>
-        </a>
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">Open to Work · Actively applying</div>
+        <p class="eyebrow">Senior Web Developer · Yangon, Myanmar</p>
+        <h1>Min Khant</h1>
+        <p class="hero-role">Frontend &amp; Full-Stack Web Developer</p>
+        <p class="hero-text">I build web and mobile applications with React, TypeScript, Next.js, and Vue.js, and full-stack products with Laravel, PHP, and MySQL. Currently Senior Web Developer at Myanmar Technology Gateway and a remote developer with Singapore-based Leaptechnology.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#projects">View My Work</a>
+          <a class="btn btn-outline" href="./Min_Khant_CV.pdf" download="Min_Khant_CV.pdf">Download CV</a>
+          <a class="btn btn-outline" href="mailto:mkhant2642001@gmail.com">Email Me</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img class="avatar" src="./image/profile.jpg" alt="Min Khant">
+        <h3>Min Khant</h3>
+        <p>Web &amp; Mobile Product Developer</p>
+        <ul class="stat-list">
+          <li><strong>Experience:</strong> 4.5+ years professional development</li>
+          <li><strong>Progression:</strong> Junior → Mid-Level → Senior</li>
+          <li><strong>Focus:</strong> React, TypeScript, Next.js, Vue.js</li>
+          <li><strong>Backend &amp; Mobile:</strong> Laravel, MySQL, Ionic</li>
+        </ul>
       </div>
     </div>
-  </div>
-  
-  <script src="https://unpkg.com/scrollreveal"></script>
+  </header>
 
-  <script src="https://kit.fontawesome.com/ecb87958a2.js" crossorigin="anonymous"></script>
+  <main>
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="card about-text">
+            <p>I am a Senior Web Developer based in Yangon with over 4.5 years of professional experience building production web applications and mobile apps.</p>
+            <p>I started at Myanmar Technology Gateway in 2022 as a Junior Web Developer and progressed to Mid-Level and then Senior Web Developer, working on e-commerce, digital content platforms with local payment integration, an advertising platform, and frontend features for a taxi-service product. Alongside this, I work remotely with Singapore-based Leaptechnology on web management software and Ionic mobile applications for interior-design companies.</p>
+            <p>My main frontend stack is React, TypeScript, Next.js, and Vue.js, and I work across the stack with Laravel, PHP, and MySQL. I enjoy turning product requirements into reliable, maintainable features.</p>
+          </div>
+          <div class="card">
+            <h3>At a Glance</h3>
+            <ul class="fact-list">
+              <li><span>Location</span>Yangon, Myanmar</li>
+              <li><span>Work Arrangements</span>Remote · Hybrid · On-site</li>
+              <li><span>Engagement Types</span>Full-time · Part-time · Contract · Freelance</li>
+              <li><span>Domains</span>E-commerce, Payments, Media, Ads, Management Systems</li>
+              <li><span>Languages</span>Burmese (Native), English (Professional Working)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <script>
-    ScrollReveal().reveal('#home', { delay: 100 });
-    ScrollReveal().reveal('#aboutme', { delay: 200 });
-    ScrollReveal().reveal('#experience', { delay: 300 });
-    ScrollReveal().reveal('#projects', { delay: 400 });
-    ScrollReveal().reveal('#contact', { delay: 500 });
-  </script>
+    <section id="skills" class="section-alt">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-lead">Tools and frameworks I use to build interfaces, APIs, databases, and mobile web products.</p>
+        <div class="skills-grid">
+          <div class="card">
+            <h3>Frontend</h3>
+            <div class="tags">
+              <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">Vue.js</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">Bootstrap</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Backend &amp; Databases</h3>
+            <div class="tags">
+              <span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">REST API Integration</span><span class="tag">NestJS (project experience)</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Mobile, Servers &amp; Tools</h3>
+            <div class="tags">
+              <span class="tag">Ionic Framework</span><span class="tag">Nginx</span><span class="tag">Git</span><span class="tag">GitHub</span>
+            </div>
+          </div>
+        </div>
+        <div class="assessment-note"><strong>LinkedIn Skill Assessments — Passed:</strong> JavaScript · PHP · MySQL</div>
+      </div>
+    </section>
 
-  <script>
-    const hambugermenu = document.getElementById('hambuger-menu');
-    const hambuger = document.getElementById('hambuger');
-    hambuger.addEventListener('click', () => {
-      if(hambugermenu.classList.contains('hidden')){
-        hambugermenu.classList.add('block');
-        hambugermenu.classList.remove('hidden');
-      } else if (hambugermenu.classList.contains('block')){
-        hambugermenu.classList.add('hidden');
-        hambugermenu.classList.remove('block');
-      }
-    });
-  </script>
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Work Experience</h2>
+        <p class="section-lead">My professional roles across Myanmar Technology Gateway and Leaptechnology.</p>
+        <div class="exp-grid">
+          <article class="card exp-card">
+            <h3>Senior Web Developer</h3>
+            <div class="exp-company">Myanmar Technology Gateway Co., Ltd</div>
+            <div class="exp-meta">May 2026 – Present · Yangon, Myanmar · Full-time, On-site</div>
+            <ul>
+              <li>Develop frontend and backend features for the Amuze comic-reading platform and Amuze Ad platform, including NestJS backend work and React/TypeScript frontend features.</li>
+              <li>Provide frontend development for Loyar Taxi Service Company using React and TypeScript.</li>
+              <li>Build responsive interfaces with Tailwind CSS and support delivery with Laravel and Nginx.</li>
+            </ul>
+          </article>
 
-  <script>
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        navbar.classList.add('navbar-scroll');
-      } else {
-        navbar.classList.remove('navbar-scroll');
-      }
-    });
-  </script>
+          <article class="card exp-card">
+            <h3>Mid-Level Web Developer</h3>
+            <div class="exp-company">Leaptechnology (Singapore)</div>
+            <div class="exp-meta">Aug 2023 – Present · Remote · Full-time (held concurrently with MTG)</div>
+            <ul>
+              <li>Build web management features for interior-design companies using Vue.js, Laravel, PHP, and MySQL.</li>
+              <li>Develop mobile app screens and features using Ionic Framework and Vue.js.</li>
+              <li>Collaborate remotely on ongoing product delivery and maintenance.</li>
+            </ul>
+          </article>
 
+          <article class="card exp-card">
+            <h3>Mid-Level Web Developer</h3>
+            <div class="exp-company">Myanmar Technology Gateway Co., Ltd</div>
+            <div class="exp-meta">Jun 2025 – May 2026 · Yangon, Myanmar · Full-time</div>
+            <ul>
+              <li>Developed Amuze comic-reading platform features and local payment integration flows.</li>
+              <li>Built React and TypeScript frontend features for Loyar Taxi with Tailwind CSS, supported by Laravel/MySQL backend work.</li>
+            </ul>
+          </article>
+
+          <article class="card exp-card">
+            <h3>Junior Web Developer</h3>
+            <div class="exp-company">Myanmar Technology Gateway Co., Ltd</div>
+            <div class="exp-meta">Jul 2022 – Jun 2025 · Yangon, Myanmar · Full-time</div>
+            <ul>
+              <li>Built e-commerce and admin-panel features with local payment integration.</li>
+              <li>Contributed to a local comic-reading platform and developed an internal check-in/check-out system.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section-alt">
+      <div class="container">
+        <h2 class="section-title">Selected Work &amp; Projects</h2>
+        <p class="section-lead">A selection of commercial products I have contributed to at MTG and Leaptechnology, plus public code on GitHub. Client code is private, so case summaries below describe my work without exposing private source code.</p>
+
+        <div class="projects-grid">
+          <article class="card project-card" id="case-amuze-comic">
+            <span class="project-badge">Web Platform · Payments</span>
+            <h3>Amuze Comic Reading Platform</h3>
+            <p>Local digital comic-reading platform with integrated local payments. Contributed across multiple stages of development, from core features and admin workflows to frontend and backend improvements.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">Laravel</span><span class="tag">Tailwind CSS</span></div>
+            <div class="project-actions">
+              <a class="btn btn-outline" href="#contact">Discuss Similar Project</a>
+              <details>
+                <summary>Read case summary</summary>
+                <ul>
+                  <li>Worked on user-facing features of a local comic-reading platform used in Myanmar.</li>
+                  <li>Developed and improved local payment integration flows connected to content access.</li>
+                  <li>Contributed to the platform across Junior, Mid-Level, and Senior stages of my career at MTG, collaborating with Laravel backend functionality.</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+
+          <article class="card project-card" id="case-amuze-ad">
+            <span class="project-badge">Web Platform · Advertising</span>
+            <h3>Amuze Ad Platform</h3>
+            <p>Advertising platform work spanning frontend and backend. Built React and TypeScript features and contributed NestJS backend components on one of MTG's core product platforms.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">NestJS</span></div>
+            <div class="project-actions">
+              <a class="btn btn-outline" href="#contact">Discuss Similar Project</a>
+              <details>
+                <summary>Read case summary</summary>
+                <ul>
+                  <li>Contributed to backend and frontend development for the Amuze advertising platform.</li>
+                  <li>Worked with NestJS backend components as part of a production project at MTG.</li>
+                  <li>Built and refined type-safe frontend features using React and TypeScript.</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+
+          <article class="card project-card" id="case-loyar">
+            <span class="project-badge">Frontend Development</span>
+            <h3>Loyar Taxi Web Frontend</h3>
+            <p>Frontend development support for Loyar Taxi Service Company, implementing and refining user-facing web features and connecting them with backend services.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span></div>
+            <div class="project-actions">
+              <a class="btn btn-outline" href="#contact">Discuss Similar Project</a>
+              <details>
+                <summary>Read case summary</summary>
+                <ul>
+                  <li>Implemented and refined user-facing web interface features for the Loyar Taxi product.</li>
+                  <li>Used React and TypeScript to keep UI behavior predictable and maintainable.</li>
+                  <li>Worked with responsive layouts in Tailwind CSS and integrated screens with backend functionality.</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+
+          <article class="card project-card" id="case-interior">
+            <span class="project-badge">Web + Mobile · Remote (Singapore)</span>
+            <h3>Interior Design Management System &amp; Mobile App</h3>
+            <p>Integrated management software and a companion mobile app for interior-design companies, developed remotely with Leaptechnology. Work covered Vue.js web interfaces, Laravel/MySQL functionality, and Ionic mobile app screens.</p>
+            <div class="tags"><span class="tag">Vue.js</span><span class="tag">Ionic Framework</span><span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Tailwind CSS</span></div>
+            <div class="project-actions">
+              <a class="btn btn-outline" href="#contact">Discuss Similar Project</a>
+              <details>
+                <summary>Read case summary</summary>
+                <ul>
+                  <li>Developed web management features and backend data handling for interior-design businesses.</li>
+                  <li>Built mobile application screens and features with Ionic Framework and Vue.js.</li>
+                  <li>Worked full-time in a remote arrangement with Singapore-based Leaptechnology.</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+        </div>
+
+        <div class="academic-box">
+          <div>
+            <strong>Earlier Academic Project: Restaurant Management System</strong>
+            <p style="margin:4px 0 0 0;color:var(--muted);font-size:0.94rem;">A restaurant ordering and management web application built with core PHP, HTML/CSS, and JavaScript as an academic project.</p>
+          </div>
+          <a class="btn btn-outline" href="https://github.com/Khant135/Restaurant_Management_System" target="_blank" rel="noopener">View Source on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <p class="section-lead">Computing qualifications from the NCC Education degree pathway and the University of Greenwich.</p>
+        <div class="edu-grid">
+          <div class="card edu-card">
+            <h3>University of Greenwich</h3>
+            <p class="edu-degree">B.Sc. (Hons) Computing, Computer Science</p>
+            <p class="edu-meta">Apr 2021 – Apr 2022</p>
+          </div>
+          <div class="card edu-card">
+            <h3>NCC Education</h3>
+            <p class="edu-degree">Level 5 Diploma in Computing</p>
+            <p class="edu-meta">Ofqual-regulated UK qualification · Second year of degree pathway</p>
+          </div>
+          <div class="card edu-card">
+            <h3>NCC Education</h3>
+            <p class="edu-degree">Level 4 Diploma in Computing</p>
+            <p class="edu-meta">Ofqual-regulated UK qualification · First year of degree pathway</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-alt" style="background:var(--bg);border-bottom:none;">
+      <div class="container">
+        <div class="contact-card">
+          <h2>Contact Me</h2>
+          <p>I am open to frontend, full-stack, contract, and freelance opportunities — remote, hybrid, or onsite. Based in Yangon, Myanmar and open to working with international teams.</p>
+          <div class="btn-row" style="justify-content:center;">
+            <a class="btn btn-primary" href="mailto:mkhant2642001@gmail.com">Email Me</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/min-khant-833318273" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-outline" href="https://github.com/Khant135" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-outline" href="./Min_Khant_CV.pdf" download="Min_Khant_CV.pdf">Download CV</a>
+          </div>
+          <p class="contact-meta">mkhant2642001@gmail.com · Yangon, Myanmar</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Min Khant — Senior Web Developer</div>
+      <div class="footer-links">
+        <a href="https://github.com/Khant135" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/min-khant-833318273" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:mkhant2642001@gmail.com">Email</a>
+        <a href="./Min_Khant_CV.pdf" download="Min_Khant_CV.pdf">CV (PDF)</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
